@@ -95,6 +95,14 @@ jobs:
           cache-key: sunpy-data-linux-${{ github.ref }}
           cache-restore-keys: sunpy-data-linux-refs/heads/main
 
+<<<<<<<
+=======
+        - windows: py312
+        - macos: py313
+        - linux: py312-oldestdeps
+          toxdeps: tox-uv tox-pypi-filter pip
+        - linux: py314-devdeps
+>>>>>>>
 
   docs:
     needs: [core]
