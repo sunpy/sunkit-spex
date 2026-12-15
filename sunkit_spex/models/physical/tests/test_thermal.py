@@ -8,13 +8,6 @@ import astropy.units as u
 
 from sunkit_spex.models.physical import thermal
 
-# Manually load file that was used to compile expected flux values.
-thermal.setup_continuum_parameters(
-    "https://soho.nascom.nasa.gov/solarsoft/packages/xray/dbase/chianti/chianti_cont_1_250_v71.sav"
-)
-thermal.setup_line_parameters(
-    "https://soho.nascom.nasa.gov/solarsoft/packages/xray/dbase/chianti/chianti_lines_1_10_v71.sav"
-)
 SSW_INTENSITY_UNIT = u.ph / u.cm**2 / u.s / u.keV
 DEFAULT_ABUNDANCE_TYPE = thermal.DEFAULT_ABUNDANCE_TYPE
 
