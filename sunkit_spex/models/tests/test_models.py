@@ -96,7 +96,8 @@ def test_MatrixModel_non_square_fit():
     response = MatrixModel(matrix=np.array([[1, 0], [0.5, 0.5], [0, 1]]))
     model = StraightLineModel(edges=False, slope=1, intercept=0) | response
     # A slope of 2 and intercept of 1 give photon values [1, 3, 5].
-    counts = np.array([2.5, 6.5])
+    counts = model.evaluate(np.arange(3), intercept_0=1, slope_0=2, c=1)
+    assert_array_equal(counts, [2.5, 6.5])  # [1, 3, 5] @ [[1, 0], [0.5, 0.5], [0,1]] = [2.5, 6.5]
 
     fitted = TRFLSQFitter()(model, np.arange(3), counts)
 
