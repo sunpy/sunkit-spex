@@ -3,7 +3,11 @@ This module contains package tests for package models.
 """
 
 import numpy as np
+import pytest
 from numpy.testing import assert_allclose, assert_array_equal
+
+from astropy import version
+from astropy.modeling.fitting import TRFLSQFitter
 
 from sunkit_spex.data.simulated_data import simulate_square_response_matrix
 from sunkit_spex.models.instrument_response import MatrixModel
@@ -80,3 +84,21 @@ def test_MatrixModel():
     exp_res0 = [0.00682338, 1.00348448, 1.98969213]
 
     assert_allclose(comp_res0, exp_res0, rtol=1e-6)
+
+
+@pytest.mark.xfail(
+    (version.major, version.minor) < (8, 1),
+    raises=ValueError,
+    reason="Older Astropy fitters require x and y to have the same shape.",
+)
+def test_MatrixModel_non_square_fit():
+    """Recover a photon spectrum from two detector channels and three photon bins."""
+    response = MatrixModel(matrix=np.array([[1, 0], [0.5, 0.5], [0, 1]]))
+    model = StraightLineModel(edges=False, slope=1, intercept=0) | response
+    # A slope of 2 and intercept of 1 give photon values [1, 3, 5].
+    counts = model.evaluate(np.arange(3), intercept_0=1, slope_0=2, c=1)
+    assert_array_equal(counts, [2.5, 6.5])  # [1, 3, 5] @ [[1, 0], [0.5, 0.5], [0,1]] = [2.5, 6.5]
+
+    fitted = TRFLSQFitter()(model, np.arange(3), counts)
+
+    assert_allclose(fitted.parameters, [2, 1], rtol=1e-6)

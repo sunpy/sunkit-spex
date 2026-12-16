@@ -33,7 +33,7 @@ dependencies = [
     "scipy>=1.14.1",
     "sunpy>=7.0",
     "xarray>=2023.12",
-    "gwcs>=0.26.0",
+    "gwcs>=0.26.0,!=1.0.4",
     "ndcube>=2.3",
 ]
 
