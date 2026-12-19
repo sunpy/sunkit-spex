@@ -1,0 +1,1 @@
+Add literature references for each of the abundance options listed in the abundance_type docstring of the thermal models, and correct the stated default to sun_coronal_ext.
