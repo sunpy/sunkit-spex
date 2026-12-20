@@ -387,6 +387,7 @@ def chianti_kev_lines_Fe2():
     return inputs, inputs_class, energy_edges, ssw_output
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 @pytest.mark.parametrize("ssw", [fvth_simple, fvth_Fe2])
 def test_thermal_emission_against_ssw(ssw):
     _, input_args_class, energy_edges, expected = ssw()
@@ -405,6 +406,7 @@ def test_continuum_emission_against_ssw(ssw):
     np.testing.assert_allclose(output_class.value, expected_value, rtol=0.03)
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 @pytest.mark.parametrize("ssw", [chianti_kev_lines_simple, chianti_kev_lines_Fe2])
 def test_line_emission_against_ssw(ssw):
     _, input_args_class, energy_edges, expected = ssw()
@@ -462,6 +464,7 @@ def test_continuum_energy_out_of_range():
         assert issubclass(w[0].category, (UserWarning, ResourceWarning))
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 def test_empty_flux_out_of_range():
     """The CHIANTI grid covers ~1 to 300 keV, but the values greater than
     of the grid max energy should all be zeros."""
@@ -480,6 +483,7 @@ def test_empty_flux_out_of_range():
     np.testing.assert_allclose(true_zero, hopefully_zero)
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 def test_abundances_should_not_change():
     """
     Addressing the issue in PR #231, mainly that the DEFAULT_ABUNDANCES

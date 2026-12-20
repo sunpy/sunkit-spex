@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from numpy.testing import assert_array_equal
 
 from astropy.nddata import NDDataRef
@@ -36,6 +37,8 @@ def test_multiply():
     assert_array_equal(atimesb.uncertainty.array, np.sqrt(2 * data**2 * uncert**2))  # (b**2*da**2 + a**2db**2)**0.5
 
 
+@pytest.mark.filterwarnings("ignore:divide by zero encountered in.*:RuntimeWarning")
+@pytest.mark.filterwarnings("ignore:invalid value encountered in.*:RuntimeWarning")
 def test_divide():
     data = np.array([0, 1, 2])
     uncert = np.sqrt(data)

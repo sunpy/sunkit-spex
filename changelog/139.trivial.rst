@@ -1,0 +1,1 @@
+Removed the global pytest warning ignores for numpy size changes, empty-array truth values, divide/invalid floating point warnings, out-of-range energies and Hessian LinAlgErrors. The warnings still raised by individual tests are now ignored with per-test ``filterwarnings`` markers, so any new occurrence elsewhere fails the test suite.

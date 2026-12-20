@@ -582,6 +582,7 @@ def test_continuum_emission_against_ssw(ssw):
     np.testing.assert_allclose(output.value, expected_value, rtol=0.03)
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 @pytest.mark.parametrize("ssw", [chianti_kev_lines_simple, chianti_kev_lines_Fe2])
 def test_line_emission_against_ssw(ssw):
     input_args, expected = ssw()
@@ -642,6 +643,7 @@ def test_continuum_energy_out_of_range():
         assert issubclass(w[0].category, UserWarning)
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 def test_empty_flux_out_of_range():
     """The CHIANTI grid covers ~1 to 300 keV, but the values greater than
     of the grid max energy should all be zeros."""

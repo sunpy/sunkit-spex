@@ -104,6 +104,7 @@ def test_fitter_fit(custom_spec):
     assert_allclose(minimiser_results[5], b[2], rtol=1e-3)
 
 
+@pytest.mark.filterwarnings("ignore:LinAlgError when calculating the hessian.*:UserWarning")
 def test_fitter_plot(custom_spec):
     custom_spec, a, b = custom_spec
     custom_spec.energy_fitting_range = [150, 800]

@@ -1,9 +1,12 @@
 import numpy as np
+import pytest
 from numpy.testing import assert_allclose
 
 from sunkit_spex.legacy.fitting.likelihoods import LogLikelihoods
 
 
+@pytest.mark.filterwarnings("ignore:divide by zero encountered in.*:RuntimeWarning")
+@pytest.mark.filterwarnings("ignore:invalid value encountered in.*:RuntimeWarning")
 def test_cstat():
     # c-stat shouldn't depend on errors, assumes poissonian
     observed_count_errors = 0

@@ -3,6 +3,7 @@ This module contains package tests for the statistics functions.
 """
 
 import numpy as np
+import pytest
 
 from sunkit_spex.fitting.metrics.statistics import cash, chi_squared
 
@@ -35,6 +36,8 @@ def test_chi_squared():
     assert chi_s4 == 16
 
 
+@pytest.mark.filterwarnings("ignore:divide by zero encountered in.*:RuntimeWarning")
+@pytest.mark.filterwarnings("ignore:invalid value encountered in.*:RuntimeWarning")
 def test_cash():
     sim_data0 = (np.array([0]),)
     sim_model0 = (sim_data0[0],)

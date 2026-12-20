@@ -381,6 +381,7 @@ def test_ScipyMinimizeJointFitter_forward_tying():
     assert_allclose(g12[1].parameters, [data_amplitude, data_mean, data_stddev2], atol=1e-1)
 
 
+@pytest.mark.filterwarnings("ignore:Some input energy values outside valid range.*:UserWarning")
 def test_ScipyMinimizeJointFitter_units_bounds_fixing_weights():
     """Test the `ScipyMinimizeJointFitter` class with models containing units.
 

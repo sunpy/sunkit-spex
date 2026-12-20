@@ -28,6 +28,7 @@ def test_gaussian_maximum():
     assert np.allclose([gmax_s2], [-5.582807594999972])
 
 
+@pytest.mark.filterwarnings("ignore:divide by zero encountered in divide:RuntimeWarning")
 def test_gaussian():
     sim_data0 = (np.array([0]),)
     sim_data_weights0 = (sim_data0[0],)
